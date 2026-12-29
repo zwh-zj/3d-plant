@@ -1,3 +1,8 @@
+# 文本生成入口在 PlantText 仓库，本仓库不跟踪
+batch_all_crops.py
+crop_label_text.py
+crop_label_text_attrfunc.py
+
 # 数据集、实验输出、预训练权重、本地文档
 data/
 exps/
