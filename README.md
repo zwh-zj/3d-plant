@@ -106,12 +106,11 @@ The test command evaluates canonical queries. Append `structured` to evaluate th
 | Acc@0.25 | 92.81 |
 | Acc@0.5 | 86.83 |
 
-Download:
+Weights: https://huggingface.co/zwh-zj/plant
 
 ```bash
 mkdir -p checkpoints
-wget -O checkpoints/plant.pth.zip https://github.com/zwh-zj/3d-plant/releases/latest/download/plant.pth.zip
-unzip -d checkpoints checkpoints/plant.pth.zip
+wget -O checkpoints/plant.pth https://huggingface.co/zwh-zj/plant/resolve/main/plant.pth
 ```
 ## Data
 
