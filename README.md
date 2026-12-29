@@ -94,10 +94,21 @@ bash scripts/train_crops3d.sh
 ## Inference
 
 ```bash
-bash scripts/test_crops3d.sh exps/crops3d_full_baseline_fpfix_v15/<timestamp>/best.pth
+bash scripts/test_crops3d.sh checkpoints/best.pth
 ```
 
 The test command evaluates canonical queries. Append `structured` to evaluate the structured test set.
+
+## Checkpoint
+
+Pretrained weights: `checkpoints/best.pth`  
+Experiment: `exps/crops3d_full_baseline_fpfix_v15_module_ablation/20261108_142047` (best epoch 27)
+
+| Metric | Score |
+| --- | --- |
+| mIoU | 87.16 |
+| Acc@0.25 | 92.81 |
+| Acc@0.5 | 86.83 |
 
 ## Data
 
