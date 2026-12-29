@@ -106,7 +106,7 @@ The test command evaluates canonical queries. Append `structured` to evaluate th
 | Acc@0.25 | 92.81 |
 | Acc@0.5 | 86.83 |
 
-Weights: https://huggingface.co/zwh-zj/plant/tree/main (`plant.pth`, 615 MB)
+Weights: https://huggingface.co/zwh-zj/plant/tree/main
 
 ```bash
 mkdir -p checkpoints
