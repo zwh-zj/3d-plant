@@ -101,14 +101,23 @@ The test command evaluates canonical queries. Append `structured` to evaluate th
 
 ## Checkpoint
 
-Pretrained weights: `checkpoints/best.pth`  
-Experiment: `exps/crops3d_full_baseline_fpfix_v15_module_ablation/20261108_142047` (best epoch 27)
+Pretrained weights are published as a GitHub Release asset (not in git).  
+Experiment: `20261108_142047` (best epoch 27)
 
 | Metric | Score |
 | --- | --- |
 | mIoU | 87.16 |
 | Acc@0.25 | 92.81 |
 | Acc@0.5 | 86.83 |
+
+Download:
+
+```bash
+mkdir -p checkpoints
+wget -O checkpoints/best.pth https://github.com/zwh-zj/3d-plant/releases/latest/download/best.pth
+```
+
+Release page: https://github.com/zwh-zj/3d-plant/releases
 
 ## Data
 
