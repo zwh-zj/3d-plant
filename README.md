@@ -1,27 +1,40 @@
 # 3d-plant
 
-## Environment
+## Installation
 
-The training scripts use a conda environment named `3d-gres`.
+Requirements
 
-| Component | Version |
-| --- | --- |
-| Python | 3.8 |
-| CUDA | 11.3 |
-| PyTorch | 1.12.1+cu113 |
-| torchvision | 0.13.1+cu113 |
-| torchaudio | 0.12.1+cu113 |
-| torch-scatter | 2.0.9 |
-| spconv-cu113 | 2.3.5 |
-| transformers | 4.31.0 |
-| gorilla-core | 0.2.7.8 |
+- Python 3.8
+- Pytorch 1.12.1
+- CUDA 11.3
+- torchvision 0.13.1+cu113
+- torchaudio 0.12.1+cu113
+- torch-scatter 2.0.9
+- spconv-cu113 2.3.5
+- transformers 4.31.0
+- gorilla-core 0.2.7.8
 
-`nvcc` and `g++` must be on `PATH`. The CUDA toolkit used to build the extensions is 11.3.
+The following installation suppose `python=3.8`, `pytorch=1.12.1` and `cuda=11.3`. `nvcc` and `g++` must be on `PATH`.
+
+- Create a conda virtual environment
 
 ```bash
 conda create -n 3d-gres python=3.8 -y
 conda activate 3d-gres
+```
 
+- Clone the repository
+
+```bash
+git clone https://github.com/zwh-zj/3d-plant.git
+cd 3d-plant
+```
+
+- Install the dependencies
+
+Install **Pytorch 1.12.1**
+
+```bash
 pip install torch==1.12.1+cu113 torchvision==0.13.1+cu113 torchaudio==0.12.1+cu113 \
   --extra-index-url https://download.pytorch.org/whl/cu113
 pip install torch-scatter==2.0.9 -f https://data.pyg.org/whl/torch-1.12.1+cu113.html
@@ -37,21 +50,26 @@ python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
 
 The expected output starts with `1.12.1+cu113 True`.
 
-## Build the CUDA extensions
+- Setup, Install mdin and pointgroup_ops.
 
-Run the commands below with `3d-gres` activated, from the repository root. `gres_model/lib/setup.py` skips the extension when CUDA is not available.
+```bash
+python setup.py develop
+cd gres_model/lib
+python setup.py build_ext --inplace
+cd ../..
+```
+
+`gres_model/lib/setup.py` skips the extension when CUDA is not available. This writes `gres_model/lib/pointgroup_ops/pointgroup_ops_ext*.so`.
+
+- Compile pointnet++
 
 ```bash
 cd pointnet2
 python setup.py build_ext --inplace
-cd ../gres_model/lib
-python setup.py build_ext --inplace
+cd ..
 ```
 
-This writes:
-
-- `pointnet2/_ext*.so`
-- `gres_model/lib/pointgroup_ops/pointgroup_ops_ext*.so`
+This writes `pointnet2/_ext*.so`.
 
 Importing `pointgroup_ops` needs `gres_model/lib` on `PYTHONPATH`. From the repository root:
 
@@ -65,19 +83,21 @@ On WSL, also add the Windows GPU driver library:
 export LD_LIBRARY_PATH="/usr/lib/wsl/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 ```
 
-## Train and test
+## Training
 
-Activate `3d-gres`, then run from the repository root. Processed `.pth` files must already be under `data/crops3d/train`, `data/crops3d/val`, and `data/crops3d/test`.
+Processed `.pth` files must already be under `data/crops3d/train`, `data/crops3d/val`, and `data/crops3d/test`.
 
 ```bash
 bash scripts/train_crops3d.sh
 ```
 
+## Inference
+
 ```bash
 bash scripts/test_crops3d.sh exps/crops3d_full_baseline_fpfix_v15/<timestamp>/best.pth
 ```
 
-Training uses GPU 0 and writes checkpoints to `exps/crops3d_full_baseline_fpfix_v15/<timestamp>/`. The test command evaluates canonical queries. Append `structured` to evaluate the structured test set.
+The test command evaluates canonical queries. Append `structured` to evaluate the structured test set.
 
 ## Data
 
