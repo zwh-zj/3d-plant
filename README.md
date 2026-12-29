@@ -110,7 +110,8 @@ Download:
 
 ```bash
 mkdir -p checkpoints
-wget -O checkpoints/plant.pth https://github.com/zwh-zj/3d-plant/releases/latest/download/plant.pth
+wget -O checkpoints/plant.pth.zip https://github.com/zwh-zj/3d-plant/releases/latest/download/plant.pth.zip
+unzip -d checkpoints checkpoints/plant.pth.zip
 ```
 ## Data
 
