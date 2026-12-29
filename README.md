@@ -19,8 +19,8 @@ The following installation suppose `python=3.8`, `pytorch=1.12.1` and `cuda=11.3
 - Create a conda virtual environment
 
 ```bash
-conda create -n 3d-gres python=3.8 -y
-conda activate 3d-gres
+conda create -n 3d-plant python=3.8 -y
+conda activate 3d-plant
 ```
 
 - Clone the repository
@@ -100,10 +100,6 @@ bash scripts/test_crops3d.sh checkpoints/plant.pth
 The test command evaluates canonical queries. Append `structured` to evaluate the structured test set.
 
 ## Checkpoint
-
-Pretrained weights are published as a GitHub Release asset (not in git).  
-Experiment: `20261108_142047` (best epoch 27)
-
 | Metric | Score |
 | --- | --- |
 | mIoU | 87.16 |
@@ -116,9 +112,6 @@ Download:
 mkdir -p checkpoints
 wget -O checkpoints/plant.pth https://github.com/zwh-zj/3d-plant/releases/latest/download/plant.pth
 ```
-
-Release page: https://github.com/zwh-zj/3d-plant/releases
-
 ## Data
 
 Dataset: https://github.com/zwh-zj/PlantText
