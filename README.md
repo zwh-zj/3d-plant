@@ -94,7 +94,7 @@ bash scripts/train_crops3d.sh
 ## Inference
 
 ```bash
-bash scripts/test_crops3d.sh checkpoints/best.pth
+bash scripts/test_crops3d.sh checkpoints/plant.pth
 ```
 
 The test command evaluates canonical queries. Append `structured` to evaluate the structured test set.
@@ -114,7 +114,7 @@ Download:
 
 ```bash
 mkdir -p checkpoints
-wget -O checkpoints/best.pth https://github.com/zwh-zj/3d-plant/releases/latest/download/best.pth
+wget -O checkpoints/plant.pth https://github.com/zwh-zj/3d-plant/releases/latest/download/plant.pth
 ```
 
 Release page: https://github.com/zwh-zj/3d-plant/releases
