@@ -79,17 +79,6 @@ bash scripts/test_crops3d.sh exps/crops3d_full_baseline_fpfix_v15/<timestamp>/be
 
 Training uses GPU 0 and writes checkpoints to `exps/crops3d_full_baseline_fpfix_v15/<timestamp>/`. The test command evaluates canonical queries. Append `structured` to evaluate the structured test set.
 
-## Data
-
-| Dataset | Download |
-| --- | --- |
-| Crops3D | https://doi.org/10.6084/m9.figshare.27313272 |
-| Pheno4D | https://www.ipb.uni-bonn.de/html/projects/Pheno4D/Pheno4D.zip |
-
-The Crops3D DOI opens the Figshare record. Download `Crops3D.zip` from that page. The dataset description and split files are also listed at https://github.com/clawCa/Crops3D.
-
-The Pheno4D page is https://www.ipb.uni-bonn.de/data/pheno4d/. The zip above is the full archive linked from that page.
-
 ## Text encoder
 
 The model loads RoBERTa-base from `backbones/roberta-base/` with `local_files_only=True`.
