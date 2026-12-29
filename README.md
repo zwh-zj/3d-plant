@@ -79,6 +79,10 @@ bash scripts/test_crops3d.sh exps/crops3d_full_baseline_fpfix_v15/<timestamp>/be
 
 Training uses GPU 0 and writes checkpoints to `exps/crops3d_full_baseline_fpfix_v15/<timestamp>/`. The test command evaluates canonical queries. Append `structured` to evaluate the structured test set.
 
+## Data
+
+Dataset: https://github.com/zwh-zj/PlantText
+
 ## Text encoder
 
 The model loads RoBERTa-base from `backbones/roberta-base/` with `local_files_only=True`.
